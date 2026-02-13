@@ -1,6 +1,5 @@
 import { useState } from "react";
 import validateForm from "../utils/ValidateForm";
-import { v4 as uuid } from "uuid";
 
 export default function AttendanceForm({ addRecord }) {
   const [form, setForm] = useState({
@@ -29,7 +28,7 @@ export default function AttendanceForm({ addRecord }) {
     setSubmitting(true);
 
     addRecord({
-      id: uuid(),
+      id: Date.now(),
       ...form,
     });
 
